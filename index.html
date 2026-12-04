@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safran Cabin Interiors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE corporate showcase, confident and clean, like the company's own slides
+   IDEA a boarding gate: four aircraft programmes side by side, pick one and step into its cabin
+   PICTURE the four aircraft panels in sky, full-bleed; below, the chosen programme's cabin parts on navy
+   COLOUR Safran navy #01224a ground, sky blue #2f7fe0 support, white ink, warm white #f4f7fb in light sections
+   TYPE Oswald (the slides' condensed lettering) + Inter
+   LAYOUT laptop: top bar, four tall panels in one row, then a two-column product area; phone: 2x2 panels, then stacked products */
+:root{color-scheme:light dark;--navy:#01224a;--navy2:#0a3266;--sky:#2f7fe0;--bg:light-dark(#f4f7fb,#06152c);--ink:light-dark(#0c1b2e,#e8eef7);--mute:light-dark(#4a5b72,#a9b8cc);--card:light-dark(#ffffff,#0c2242);--line:light-dark(#d9e2ee,#1d3a63)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:Oswald,sans-serif;font-weight:600;font-size:22px;letter-spacing:.02em}
+.brand span{font-weight:500;opacity:.75;margin-left:8px;font-size:17px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.12)}
+.nav a[aria-current=true]{background:var(--sky)}
+.hero{background:var(--navy);color:#fff}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:clamp(24px,3vw,40px) max(5vw,16px) 20px}
+.intro h1{font-size:clamp(34px,5vw,52px)}
+.intro p{margin:8px 0 0;max-width:46ch;color:#c9d6e8;font-size:17px}
+.count{font-family:Oswald,sans-serif;font-size:clamp(40px,6vw,72px);line-height:1;font-weight:700;color:#fff}
+.count small{display:block;font:500 15px/1.3 Inter,sans-serif;color:#c9d6e8;margin-top:6px}
+.gate{display:flex;height:min(70svh,620px);min-height:380px;gap:3px;background:var(--navy)}
+.unit{flex:1;position:relative;overflow:hidden;border:0;padding:0;cursor:pointer;background:#5aa0ec;color:#fff;text-align:left;transition:flex-grow .45s ease}
+.unit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .6s ease}
+.unit::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgba(1,34,74,.92),rgba(1,34,74,0))}
+.unit .lab{position:absolute;left:18px;right:18px;bottom:18px;z-index:1}
+.unit .lab b{display:block;font:600 15px/1.3 Inter,sans-serif}
+.unit .lab span{display:block;font-size:14px;color:#d6e2f2}
+.unit .go{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;border-bottom:2px solid #fff;padding-bottom:2px}
+.unit:hover,.unit:focus-visible,.unit.on{flex-grow:1.5}
+.unit:hover img,.unit:focus-visible img{transform:scale(1.04)}
+.unit.on{box-shadow:inset 0 -6px 0 var(--sky)}
+.unit:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.prod{scroll-margin-top:64px}
+.phead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.phead h2{font-size:clamp(32px,4.5vw,48px)}
+.phead p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button:hover{border-color:var(--sky)}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.show{background:var(--navy);border-radius:14px;padding:clamp(16px,2.5vw,28px);display:grid;gap:14px;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));align-content:center}
+.show figure{margin:0;display:grid;gap:8px;align-content:end}
+.show img{width:100%;max-height:420px;object-fit:contain;border-radius:8px}
+.show figcaption{color:#c9d6e8;font-size:14px;text-align:center}
+.show figure.wide{grid-column:1/-1}
+.list{display:grid;gap:12px;align-content:start}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.item .ic{grid-row:span 2;width:44px;height:44px;border-radius:10px;background:color-mix(in srgb,var(--sky) 14%,transparent);display:grid;place-items:center}
+.item .ic svg{width:24px;height:24px;stroke:var(--sky);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.item h3{font-size:22px;font-weight:500}
+.item p{margin:0;color:var(--mute);font-size:15px}
+.prog{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.prog span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--sky) 14%,transparent);color:var(--ink);white-space:nowrap}
+.fade{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.foot{background:var(--navy);color:#c9d6e8;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot b{color:#fff;font-family:Oswald,sans-serif;font-size:20px;font-weight:600}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.gate{flex-wrap:wrap;height:auto;min-height:0}.unit{flex:1 1 calc(50% - 2px);height:240px}.unit:hover,.unit:focus-visible,.unit.on{flex-grow:1}.unit .lab{left:12px;right:12px;bottom:12px}.unit .go{display:none}.nav{width:100%}.nav a{padding:10px 8px}.show{--n:1!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">SAFRAN<span>Cabin Interiors</span></div>
+  <nav class="nav" id="nav" aria-label="Unidades de negocio"></nav>
+</header>
+
+<section class="hero">
+  <div class="intro wrap">
+    <div>
+      <h1>Interiores de cabina para los aviones que vuelan el mundo</h1>
+      <p>Cuatro unidades de negocio, una por programa de aeronave. Elige una para ver los productos que fabrica.</p>
+    </div>
+    <div class="count">#1<small>mundial en interiores de cabina</small></div>
+  </div>
+  <div class="gate" id="gate" role="tablist" aria-label="Unidades de negocio"></div>
+</section>
+
+<section class="band prod" id="productos">
+  <div class="wrap">
+    <div class="phead">
+      <div>
+        <h2 id="ptitle">Airbus</h2>
+        <p id="psub"></p>
+        <div class="prog" id="pprog"></div>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Cambiar unidad"></div>
+    </div>
+    <div class="grid fade" id="pbody"></div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div><b>SAFRAN</b><br>Cabin Interiors</div>
+    <div>Paneles, compartimentos, lavatorios, galleys y subensambles para Airbus, Boeing y COMAC.</div>
+  </div>
+</footer>
+
+<script>
+{
+const IC={
+  panel:'<svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  bin:'<svg viewBox="0 0 24 24"><path d="M3 9c3-4 15-4 18 0v6H3z"/><path d="M3 15h18M8 12h8"/></svg>',
+  sub:'<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path d="M13 16.5h7M16.5 13v7"/></svg>',
+  floor:'<svg viewBox="0 0 24 24"><path d="M4 20V9a8 8 0 0 1 16 0v11"/><path d="M2 20h20M8 13h2M14 13h2"/></svg>',
+  cargo:'<svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4v10l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v10"/></svg>',
+  lav:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 14h6a3 3 0 0 1-6 0zM10 7h4"/></svg>',
+  galley:'<svg viewBox="0 0 24 24"><path d="M4 3h16v18H4z"/><path d="M4 10h16M9 10v11M15 10v11M8 6.5h2M14 6.5h2"/></svg>'
+};
+const U=[
+ {id:'airbus',name:'Airbus',hero:'img/hero-airbus.jpg',prog:['A320','A330','A350'],
+  sub:'Componentes de cabina para la familia de pasillo único y los aviones de fuselaje ancho de Airbus.',
+  items:[
+   {ic:'panel',n:'A320 Panels',d:'Paneles interiores de cabina para la familia A320.'},
+   {ic:'bin',n:'A330 Bins',d:'Compartimentos superiores de equipaje para el A330.'},
+   {ic:'sub',n:'A350 Subassemblies',d:'Subensambles de interiores para la línea de producción del A350.'}],
+  img:[{s:'img/airbus-set.jpg',c:'Vista explosionada de componentes de cabina',w:1}]},
+ {id:'a220',name:'A220',hero:'img/hero-a220.jpg',prog:['A220'],
+  sub:'El paquete más completo: del piso al techo de la cabina, más bodega, lavatorios y galleys.',
+  items:[
+   {ic:'floor',n:'A220 Floor to Floor',d:'Interior completo de cabina, de piso a piso: paneles laterales, techo y divisiones.'},
+   {ic:'cargo',n:'A220 Cargo bay',d:'Revestimientos y componentes de la bodega de carga.'},
+   {ic:'lav',n:'A220 Lavatories',d:'Módulos de lavatorio completos, listos para instalar.'},
+   {ic:'galley',n:'A220 Galleys',d:'Galleys con espacio para carritos, hornos y almacenamiento.'}],
+  img:[{s:'img/a220-lav.jpg',c:'Lavatorio A220'},{s:'img/a220-galley.jpg',c:'Galley A220'},{s:'img/a220-set.jpg',c:'Componentes floor to floor',w:1}]},
+ {id:'boeing',name:'Boeing',hero:'img/hero-boeing.jpg',prog:['B787'],
+  sub:'Interiores de cabina para el Boeing 787 Dreamliner.',
+  items:[
+   {ic:'floor',n:'B787 Floor to Floor',d:'Interior completo de cabina del 787: paneles laterales, marcos de ventana, techo y compartimentos superiores.'}],
+  img:[{s:'img/b787-cabin.jpg',c:'Cabina B787 con paneles y ventanas',w:1},{s:'img/b787-bins.jpg',c:'Compartimentos superiores e iluminación',w:1}]},
+ {id:'comac',name:'COMAC',hero:'img/hero-comac.jpg',prog:['C919'],
+  sub:'Lavatorios y galleys para el C919, el avión de pasillo único de COMAC.',
+  items:[
+   {ic:'lav',n:'C919 Lavatories',d:'Módulos de lavatorio para la cabina del C919.'},
+   {ic:'galley',n:'C919 Galleys',d:'Galleys con compartimentos para carritos y equipo de servicio.'}],
+  img:[{s:'img/c919-galley.jpg',c:'Galley C919'},{s:'img/c919-lav.jpg',c:'Lavatorio C919'}]}
+];
+const $=id=>document.getElementById(id);
+const gate=$('gate'),tabs=$('tabs'),nav=$('nav'),body=$('pbody');
+gate.innerHTML=U.map(u=>`<button class="unit" role="tab" id="u-${u.id}" data-id="${u.id}" aria-controls="productos"><img src="${u.hero}" alt="Avión ${u.name}"><div class="lab"><b>${u.prog.join(' · ')}</b><span>${u.items.length} ${u.items.length===1?'línea de producto':'líneas de producto'}</span><span class="go">Ver productos</span></div></button>`).join('');
+tabs.innerHTML=U.map(u=>`<button role="tab" id="t-${u.id}" data-id="${u.id}">${u.name}</button>`).join('');
+nav.innerHTML=U.map(u=>`<a href="#${u.id}" data-id="${u.id}">${u.name}</a>`).join('');
+let cur='';
+function show(id,scroll){
+  const u=U.find(x=>x.id===id)||U[0];
+  if(u.id!==cur){
+    cur=u.id;
+    $('ptitle').textContent=u.name;
+    $('psub').textContent=u.sub;
+    $('pprog').innerHTML=u.prog.map(p=>`<span>${p}</span>`).join('');
+    const n=u.img.some(i=>!i.w)?2:1;
+    body.innerHTML=`<div class="show" style="--n:${n}">${u.img.map(i=>`<figure class="${i.w?'wide':''}"><img src="${i.s}" alt="${i.c}" loading="lazy"><figcaption>${i.c}</figcaption></figure>`).join('')}</div><div class="list">${u.items.map(i=>`<article class="item"><div class="ic">${IC[i.ic]}</div><h3>${i.n}</h3><p>${i.d}</p></article>`).join('')}</div>`;
+    body.classList.remove('fade');void body.offsetWidth;body.classList.add('fade');
+    document.querySelectorAll('[data-id]').forEach(el=>{
+      const on=el.dataset.id===u.id;
+      if(el.classList.contains('unit'))el.classList.toggle('on',on);
+      if(el.getAttribute('role')==='tab')el.setAttribute('aria-selected',on);
+      if(el.tagName==='A')el.setAttribute('aria-current',on);
+    });
+  }
+  if(scroll)$('productos').scrollIntoView({block:'start'});
+}
+function pick(id,scroll){
+  if(location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch(e){}}
+  show(id,scroll);
+}
+gate.addEventListener('click',e=>{const b=e.target.closest('.unit');if(b)pick(b.dataset.id,true)});
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id,false)});
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();pick(a.dataset.id,true)}});
+tabs.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  const i=U.findIndex(u=>u.id===cur),j=(i+(e.key==='ArrowRight'?1:-1)+U.length)%U.length;
+  pick(U[j].id,false);$('t-'+U[j].id).focus();
+});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+const h=location.hash.slice(1);
+show(U.some(u=>u.id===h)?h:'airbus',false);
+}
+</script>
+</body>
+</html>
